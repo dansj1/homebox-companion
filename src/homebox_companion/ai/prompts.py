@@ -127,7 +127,8 @@ def build_item_schema(customizations: dict[str, str]) -> str:
 - name: string ({name_instr})
 - quantity: integer ({qty_instr})
 - description: string ({desc_instr})
-- tagIds: array of matching tag IDs"""
+- tagIds: array of matching tag IDs
+- isbn: string or null (a book's ISBN when printed or under its barcode, else null)"""
 
 
 def build_extended_fields_schema(customizations: dict[str, str]) -> str:

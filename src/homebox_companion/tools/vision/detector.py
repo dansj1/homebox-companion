@@ -9,6 +9,8 @@ from loguru import logger
 from ...ai.images import encode_image_bytes_to_data_uri
 from ...ai.llm import vision_completion
 from ...ai.response_models import get_items_response_model
+from ...core import config
+from .books import fill_book_details
 from .models import DetectedItem, get_items_adapter
 from .prompts import (
     build_detection_system_prompt,
@@ -140,6 +142,10 @@ async def _detect_items_from_data_uris(
     # Validate LLM output with Pydantic (dynamic model if custom fields configured)
     adapter = get_items_adapter(custom_fields)
     items = adapter.validate_python(parsed_content.get("items", []))
+
+    # Books whose ISBN was read: their real title and details, looked up
+    if config.settings.book_lookup:
+        items = await fill_book_details(items)
 
     logger.info(f"Detected {len(items)} items from {len(image_data_uris)} image(s)")
     for item in items:

@@ -403,6 +403,7 @@ model and account limits; increasing them does not raise the provider's limits.
 | `HBC_SERVER_PORT` | `8000` | Server port |
 | `HBC_LOG_LEVEL` | `INFO` | Logging level |
 | `HBC_DISABLE_UPDATE_CHECK` | `false` | Disable update notifications |
+| `HBC_BOOK_LOOKUP` | `true` | Look up books whose ISBN is read in a photo (Open Library, then Google Books) for their title, authors, publisher, year and pages |
 | `HBC_GITHUB_REPO` | `Duelion/homebox-companion` | Repository used for update checks |
 | `HBC_MAX_UPLOAD_SIZE_MB` | `20` | Maximum file upload size in MiB |
 | `HBC_CORS_ORIGINS` | `*` | Explicit allowed origins, comma-separated. Wildcard applies only in legacy mode; key mode defaults to same-origin. |

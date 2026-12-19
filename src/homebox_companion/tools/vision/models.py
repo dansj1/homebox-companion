@@ -44,6 +44,9 @@ class DetectedItem(BaseModel):
     purchase_from: Annotated[str, Field(max_length=255)] | None = Field(default=None, alias="purchaseFrom")
     notes: Annotated[str, Field(max_length=1000)] | None = None
 
+    # A book's ISBN as read from the image; looked up after detection (books.py), never sent to Homebox
+    isbn: Annotated[str, Field(max_length=32)] | None = None
+
     def get_extended_fields_payload(self) -> dict[str, str | float] | None:
         """Get extended fields that require an update after item creation.
 

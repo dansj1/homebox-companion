@@ -32,6 +32,8 @@ Environment Variables:
     HBC_CHAT_APPROVAL_TIMEOUT: Seconds before pending approvals expire (default: 300)
     HBC_PRINT_ENABLED: Enable the print label button in the UI (default: false).
         Requires HBOX_LABEL_MAKER_PRINT_COMMAND to be configured on the Homebox server.
+    HBC_BOOK_LOOKUP: Look up books whose ISBN is read in a photo, in Open Library and
+        Google Books, for their title and details (default: true).
 
 AI Output Customization env vars (HBC_AI_*) are handled separately in
 field_preferences.py via FieldPreferencesDefaults.
@@ -150,6 +152,9 @@ class Settings(BaseSettings):
 
     # Label printing configuration
     print_enabled: bool = False  # Enable server-side label printing via Homebox labelmaker
+
+    # Book lookup: details of books whose ISBN is read in a photo (Open Library, then Google Books)
+    book_lookup: bool = True
 
     @field_validator("ai_request_timeout", mode="before")
     @classmethod
